@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nanoy's Love 💌</title>
+<style>
+  :root{
+    --bg-deep: #1a1024;
+    --bg-soft: #2a1b3d;
+    --rose: #ff6f9f;
+    --rose-glow: #ff9ec7;
+    --gold: #ffd56b;
+    --text: #f3e9ff;
+    --muted: #a895c2;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    font-family: 'Poppins', 'Trebuchet MS', sans-serif;
+    background: radial-gradient(circle at 30% 0%, #3a2354, var(--bg-deep) 60%);
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:24px;
+    color:var(--text);
+  }
+
+  .phone{
+    width:380px;
+    max-width:100%;
+    background: linear-gradient(160deg, #120a1c, #1f1430);
+    border-radius:44px;
+    padding:14px;
+    box-shadow: 0 40px 80px rgba(255,111,159,.25), 0 0 0 2px #000, inset 0 0 0 1px rgba(255,255,255,.04);
+  }
+  .notch{
+    width:120px;
+    height:24px;
+    background:#000;
+    border-radius:0 0 18px 18px;
+    margin:0 auto 8px;
+  }
+  .screen{
+    background: linear-gradient(180deg, var(--bg-soft), #190f28 70%);
+    border-radius:32px;
+    overflow:hidden;
+    height:740px;
+    display:flex;
+    flex-direction:column;
+    position:relative;
+  }
+  .screen::before{
+    content:'';
+    position:absolute;
+    inset:0;
+    background:
+      radial-gradient(circle at 15% 8%, rgba(255,111,159,.18), transparent 35%),
+      radial-gradient(circle at 85% 92%, rgba(201,166,255,.18), transparent 40%);
+    pointer-events:none;
+  }
+
+  /* ===== INTRO / COVER SCREEN ===== */
+  .cover{
+    position:absolute;
+    inset:0;
+    z-index:10;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:30px;
+    background: linear-gradient(160deg, #1f1430, #2a1b3d 60%, #1a1024);
+    transition: opacity .6s ease, transform .6s ease;
+  }
+  .cover.hidden{
+    opacity:0;
+    transform: scale(1.05);
+    pointer-events:none;
+  }
+  .envelope{
+    font-size:70px;
+    margin-bottom:18px;
+    animation: floatHeart 2.6s ease-in-out infinite;
+    filter: drop-shadow(0 8px 18px rgba(255,111,159,.45));
+  }
+  @keyframes floatHeart{
+    0%,100%{ transform: translateY(0) rotate(-3deg); }
+    50%{ transform: translateY(-10px) rotate(3deg); }
+  }
+  .cover-title{
+    font-size:20px;
+    font-weight:700;
+    margin-bottom:8px;
+    line-height:1.5;
+  }
+  .cover-sub{
+    font-size:12.5px;
+    color:var(--muted);
+    margin-bottom:36px;
+    line-height:1.7;
+    max-width:260px;
+  }
+  .open-btn{
+    background: linear-gradient(135deg, var(--rose), var(--rose-glow));
+    color:#2a0f1e;
+    font-weight:700;
+    font-size:14px;
+    padding:14px 36px;
+    border-radius:30px;
+    border:none;
+    cursor:pointer;
+    box-shadow: 0 10px 28px rgba(255,111,159,.45);
+    letter-spacing:.5px;
+    transition: transform .2s ease, box-shadow .2s ease;
+    animation: pulseBtn 2.2s infinite;
+  }
+  .open-btn:active{ transform: scale(.95); }
+  @keyframes pulseBtn{
+    0%,100%{ box-shadow: 0 10px 28px rgba(255,111,159,.45); }
+    50%{ box-shadow: 0 14px 36px rgba(255,111,159,.75); }
+  }
+  .cover-foot{
+    margin-top:26px;
+    font-size:10.5px;
+    color:var(--muted);
+    letter-spacing:2px;
+    text-transform:uppercase;
+  }
+  /* ===== END COVER ===== */
+
+  .topbar{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:16px 18px 12px;
+    font-weight:600;
+    font-size:14px;
+    letter-spacing:.5px;
+    z-index:1;
+  }
+  .topbar .back{ font-size:20px; color:var(--rose-glow); cursor:pointer; }
+  .topbar .label{
+    margin-left:auto;
+    font-size:11px;
+    color:var(--muted);
+    text-transform:uppercase;
+    letter-spacing:2px;
+  }
+
+  .video-wrap{
+    position:relative;
+    width:calc(100% - 24px);
+    margin:0 12px;
+    aspect-ratio: 16/9;
+    background:#000;
+    border-radius:20px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,.45);
+    z-index:1;
+  }
+  .video-wrap video{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    background:#000;
+  }
+  .video-wrap .placeholder{
+    position:absolute;
+    inset:0;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    color:var(--muted);
+    font-size:12px;
+    text-align:center;
+    padding:0 20px;
+    background: linear-gradient(135deg, #241638, #1a0f29);
+  }
+  .placeholder .icon{ font-size:34px; }
+  .placeholder b{ color: var(--rose-glow); }
+
+  .play-overlay{
+    position:absolute;
+    inset:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background: rgba(15,5,25,.35);
+    cursor:pointer;
+    transition: opacity .3s ease;
+  }
+  .play-overlay.hidden{ opacity:0; pointer-events:none; }
+
+  .close-video{
+    position:absolute;
+    top:10px; right:10px;
+    width:30px; height:30px;
+    border-radius:50%;
+    background: rgba(0,0,0,.5);
+    color:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:16px;
+    cursor:pointer;
+    z-index:6;
+    backdrop-filter: blur(4px);
+    border: 1px solid rgba(255,255,255,.15);
+    transition: background .2s ease;
+  }
+  .close-video:hover{ background: rgba(0,0,0,.7); }
+  .play-btn{
+    width:64px;height:64px;
+    border-radius:50%;
+    background: linear-gradient(135deg, var(--rose), #ff9ec7);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 8px 24px rgba(255,111,159,.55);
+    animation: pulse 2.2s infinite;
+  }
+  .play-btn::after{
+    content:'';
+    border-left:18px solid white;
+    border-top:11px solid transparent;
+    border-bottom:11px solid transparent;
+    margin-left:4px;
+  }
+  @keyframes pulse{
+    0%,100%{ transform:scale(1); box-shadow:0 8px 24px rgba(255,111,159,.55); }
+    50%{ transform:scale(1.08); box-shadow:0 10px 30px rgba(255,111,159,.8); }
+  }
+
+  .content{
+    padding:16px 18px 4px;
+    flex:1;
+    overflow-y:auto;
+    z-index:1;
+  }
+  .content::-webkit-scrollbar{ width:0; }
+
+  .title{
+    font-size:18px;
+    font-weight:700;
+    margin-bottom:6px;
+    line-height:1.4;
+  }
+  .meta{
+    font-size:11.5px;
+    color:var(--muted);
+    margin-bottom:14px;
+    letter-spacing:.3px;
+  }
+  .channel{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding-bottom:14px;
+    border-bottom:1px solid rgba(255,255,255,.08);
+    margin-bottom:14px;
+  }
+  .avatar{
+    width:42px;height:42px;border-radius:50%;
+    background: linear-gradient(135deg, var(--gold), var(--rose));
+    display:flex;align-items:center;justify-content:center;
+    font-size:20px;
+    box-shadow: 0 4px 12px rgba(255,213,107,.3);
+  }
+  .channel-name{font-weight:700; font-size:13.5px;}
+  .channel-sub{font-size:11px; color:var(--muted);}
+
+  .desc{
+    font-size:13px;
+    line-height:1.7;
+    color:#d8c9ee;
+    background: rgba(255,255,255,.04);
+    border-radius:16px;
+    padding:14px 16px;
+    margin-bottom:16px;
+    border:1px solid rgba(255,255,255,.06);
+  }
+  .desc b{color:var(--rose-glow);}
+
+  .actions{
+    display:flex;
+    gap:10px;
+    margin-bottom:18px;
+  }
+  .pill{
+    flex:1;
+    text-align:center;
+    padding:11px 0;
+    border-radius:22px;
+    background: rgba(255,255,255,.04);
+    border:1px solid rgba(255,255,255,.08);
+    font-size:12.5px;
+    font-weight:600;
+    color:var(--rose-glow);
+    cursor:pointer;
+    transition: all .2s ease;
+  }
+  .pill:active{ transform:scale(.96); }
+  .pill.liked{
+    background: linear-gradient(135deg, var(--rose), #ff9ec7);
+    color:#2a0f1e;
+    border-color: transparent;
+    box-shadow: 0 6px 16px rgba(255,111,159,.4);
+  }
+
+  .comments-title{
+    font-weight:700;
+    font-size:13px;
+    margin-bottom:10px;
+    letter-spacing:.5px;
+  }
+  .comment{
+    display:flex;
+    gap:10px;
+    margin-bottom:14px;
+  }
+  .comment .avatar{ width:30px;height:30px; font-size:13px; flex-shrink:0;}
+  .comment-body{
+    background: rgba(255,255,255,.04);
+    border-radius:14px;
+    padding:9px 13px;
+    font-size:12px;
+    line-height:1.55;
+    border:1px solid rgba(255,255,255,.06);
+    color:#cbb9e6;
+  }
+  .comment-name{font-weight:700; font-size:11.5px; color:var(--rose-glow); margin-bottom:2px;}
+
+  .comment-form{
+    display:flex;
+    gap:8px;
+    margin:6px 0 18px;
+  }
+  .comment-input{
+    flex:1;
+    background: rgba(255,255,255,.04);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:20px;
+    padding:10px 16px;
+    font-size:12.5px;
+    color:var(--text);
+    outline:none;
+    font-family: inherit;
+  }
+  .comment-input::placeholder{ color: var(--muted); }
+  .comment-input:focus{
+    border-color: var(--rose-glow);
+    box-shadow: 0 0 0 2px rgba(255,158,199,.15);
+  }
+  .comment-send{
+    background: linear-gradient(135deg, var(--rose), var(--rose-glow));
+    color:#2a0f1e;
+    border:none;
+    border-radius:20px;
+    padding:0 18px;
+    font-weight:700;
+    font-size:12.5px;
+    cursor:pointer;
+    transition: transform .15s ease;
+  }
+  .comment-send:active{ transform: scale(.95); }
+
+  .bottom-pad{ height:18px; }
+
+  .heart-burst{
+    position:absolute;
+    pointer-events:none;
+    font-size:60px;
+    left:50%; top:50%;
+    animation: burst 0.9s ease-out forwards;
+    z-index:5;
+  }
+  @keyframes burst{
+    0%{ opacity:1; transform: scale(0.3) translate(-50%,-50%); }
+    60%{ opacity:1; transform: scale(1.3) translate(-50%,-50%); }
+    100%{ opacity:0; transform: scale(1.6) translate(-50%,-80%); }
+  }
+</style>
+</head>
+<body>
+
+<div class="phone">
+  <div class="notch"></div>
+  <div class="screen">
+
+    <!-- COVER / INTRO SCREEN -->
+    <div class="cover" id="cover">
+      <div class="envelope">💌</div>
+      <div class="cover-title">Para sayo<br>ang laban nato</div>
+      <div class="cover-sub">
+        pakinggan nyo lang para may matutunan kayo sa crush crush
+      </div>
+      <button class="open-btn" id="openBtn">Abriha og paminawa ❤️</button>
+      <div class="cover-foot">private message to my crush · tap to continue</div>
+    </div>
+
+    <div class="topbar">
+      <span class="back" id="backBtn">‹</span>
+      <span>Now Playing</span>
+      <span class="label">private</span>
+    </div>
+
+    <div class="video-wrap" id="videoWrap">
+      <video id="vid" loop playsinline>
+        <source src="VID_20260613_170418.mp4" type="video/mp4">
+      </video>
+      <div class="placeholder" id="placeholder">
+        <div class="icon">🎬</div>
+        <div>Put your video file next to this page<br>and name it <b>myvideo.mp4</b><br>(or edit the &lt;source src&gt; tag)</div>
+      </div>
+      <div class="play-overlay" id="overlay">
+        <div class="play-btn"></div>
+      </div>
+      <div class="close-video" id="closeVideo">✕</div>
+    </div>
+
+    <div class="content">
+      <div class="title">Nasa Linog nag true love 💌</div>
+      <div class="meta">412 views · uploaded just now · only you can see this</div>
+
+      <div class="channel">
+        <div class="avatar">🙈</div>
+        <div>
+          <div class="channel-name">kuya nanoy</div>
+          <div class="channel-sub">1 subscriber (it's me)</div>
+        </div>
+      </div>
+
+      <div class="desc">
+        dahilan sa linog niligtas ko siya kaya buong lakas ko sa kanya <b>Mahal ko sya</b>.
+        kaya hinding hindi ko siya malilimutan, kay classmate nako siya 🥲
+        <br><br>
+        chapters: 0:00 panic — 0:05 regret — 0:09 replaying it in my head for the 50th time
+      </div>
+
+      <div class="actions">
+        <div class="pill" id="likeBtn">❤️ Like</div>
+        <div class="pill">💬 Comment</div>
+        <div class="pill">↗️ Share</div>
+      </div>
+
+      <div class="comments-title">Comments</div>
+
+      <div class="comment-form">
+        <input type="text" class="comment-input" id="commentInput" placeholder="Isulat imong comment...">
+        <button class="comment-send" id="commentSend">Send</button>
+      </div>
+
+      <div id="commentsList">
+      <div class="comment">
+        <div class="avatar">😂</div>
+        <div class="comment-body">
+          <div class="comment-name">bestfriend_03</div>
+          baka nanoy yan😭
+        </div>
+      </div>
+      <div class="comment">
+        <div class="avatar">🥹</div>
+        <div class="comment-body">
+          <div class="comment-name">me</div>
+          mamahalin kita hanggang sa kaya ko mahal
+        </div>
+      </div>
+      <div class="comment">
+        <div class="avatar">💖</div>
+        <div class="comment-body">
+          <div class="comment-name">crush</div>
+          ikaw akong superhero nanoy ko
+        </div>
+      </div>
+      </div>
+
+      <div class="bottom-pad"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const vid = document.getElementById('vid');
+  const overlay = document.getElementById('overlay');
+  const wrap = document.getElementById('videoWrap');
+  const likeBtn = document.getElementById('likeBtn');
+  const placeholder = document.getElementById('placeholder');
+  const cover = document.getElementById('cover');
+  const openBtn = document.getElementById('openBtn');
+  const backBtn = document.getElementById('backBtn');
+  const closeVideo = document.getElementById('closeVideo');
+  const commentInput = document.getElementById('commentInput');
+  const commentSend = document.getElementById('commentSend');
+  const commentsList = document.getElementById('commentsList');
+
+  // Close button on video -> pause and go back to cover
+  closeVideo.addEventListener('click', (e) => {
+    e.stopPropagation();
+    vid.pause();
+    vid.currentTime = 0;
+    overlay.classList.remove('hidden');
+    cover.classList.remove('hidden');
+  });
+
+  // Post a new comment
+  function postComment(){
+    const text = commentInput.value.trim();
+    if(!text) return;
+
+    const avatars = ['💬','😊','🥰','✨','🙂'];
+    const avatar = avatars[Math.floor(Math.random() * avatars.length)];
+
+    const comment = document.createElement('div');
+    comment.className = 'comment';
+    comment.innerHTML = `
+      <div class="avatar">${avatar}</div>
+      <div class="comment-body">
+        <div class="comment-name">you</div>
+        ${text.replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+      </div>
+    `;
+    commentsList.appendChild(comment);
+    commentInput.value = '';
+    comment.scrollIntoView({ behavior:'smooth', block:'nearest' });
+  }
+
+  commentSend.addEventListener('click', postComment);
+  commentInput.addEventListener('keydown', (e) => {
+    if(e.key === 'Enter') postComment();
+  });
+
+  // Cover -> reveal video page, then autoplay
+  openBtn.addEventListener('click', () => {
+    cover.classList.add('hidden');
+    vid.play().then(() => {
+      overlay.classList.add('hidden');
+    }).catch(() => {
+      // autoplay blocked, leave overlay visible so user can tap play
+    });
+  });
+
+  // Back -> pause video and return to cover
+  backBtn.addEventListener('click', () => {
+    vid.pause();
+    vid.currentTime = 0;
+    overlay.classList.remove('hidden');
+    cover.classList.remove('hidden');
+  });
+
+  vid.addEventListener('loadeddata', () => placeholder.style.display = 'none');
+  vid.addEventListener('error', () => placeholder.style.display = 'flex');
+
+  overlay.addEventListener('click', () => {
+    vid.play();
+    overlay.classList.add('hidden');
+  });
+
+  vid.addEventListener('pause', () => overlay.classList.remove('hidden'));
+  vid.addEventListener('click', () => {
+    if(vid.paused){ vid.play(); overlay.classList.add('hidden'); }
+    else { vid.pause(); }
+  });
+
+  let liked = false;
+  likeBtn.addEventListener('click', () => {
+    liked = !liked;
+    likeBtn.classList.toggle('liked', liked);
+    likeBtn.textContent = liked ? '❤️ Liked' : '❤️ Like';
+
+    if(liked){
+      const heart = document.createElement('div');
+      heart.className = 'heart-burst';
+      heart.textContent = '❤️';
+      wrap.appendChild(heart);
+      setTimeout(() => heart.remove(), 900);
+    }
+  });
+</script>
+
+</body>
+</html>
